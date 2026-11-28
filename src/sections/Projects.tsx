@@ -109,18 +109,18 @@ export default function Projects({ language, t }: ProjectsProps) {
               transition={{ duration: 0.35 }}
               className="mb-10 rounded-3xl bg-bg-card border border-primary/30 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 grid lg:grid-cols-12"
             >
-              {/* Featured Image */}
-              <div className="lg:col-span-5 relative overflow-hidden min-h-[240px] lg:min-h-full bg-slate-900 border-b lg:border-b-0 lg:border-r border-border-card">
+              {/* Featured Image — full uncropped artwork with ambient backdrop */}
+              <div className="lg:col-span-5 relative overflow-hidden min-h-[240px] lg:min-h-full bg-slate-950 border-b lg:border-b-0 lg:border-r border-border-card flex items-center justify-center p-4 sm:p-6">
+                <img
+                  src={project.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-30 pointer-events-none"
+                />
                 <img
                   src={project.image}
                   alt={project.title}
-                  className={`w-full h-full object-cover ${
-                    project.imageAlign === 'top'
-                      ? 'object-top'
-                      : project.imageAlign === 'bottom'
-                      ? 'object-bottom'
-                      : 'object-center'
-                  } hover:scale-105 transition-transform duration-500`}
+                  className="relative z-10 w-full h-auto max-h-full object-contain rounded-2xl shadow-2xl border border-white/10 hover:scale-[1.02] transition-transform duration-500"
                   loading="eager"
                 />
               </div>
