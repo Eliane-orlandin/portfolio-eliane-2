@@ -47,7 +47,7 @@ function App() {
       />
       <main className="flex-grow">
         <Hero t={t} />
-        <About t={t} />
+        <About language={language} t={t} />
         <Projects language={language} t={t} />
         <Contact t={t} />
       </main>

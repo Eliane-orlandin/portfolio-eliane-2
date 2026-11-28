@@ -1,17 +1,33 @@
 import { motion } from 'framer-motion';
-import { LayoutGrid, Cpu, Wrench } from 'lucide-react';
+import { LayoutGrid, Cpu, Wrench, Brain } from 'lucide-react';
 import type { TranslationType } from '../data/translations';
 
 interface AboutProps {
+  language: 'pt' | 'en';
   t: TranslationType;
 }
 
-export default function About({ t }: AboutProps) {
+export default function About({ language, t }: AboutProps) {
   const skillCategories = [
+    {
+      title: language === 'pt' ? 'IA, Dados & Machine Learning' : 'AI, Data & Machine Learning',
+      icon: <Brain className="w-5 h-5 text-purple-500" />,
+      skills: [
+        'Python',
+        language === 'pt' ? 'EDA & Estatística' : 'EDA & Statistics',
+        'Machine Learning',
+        'NLP',
+        'Pandas & NumPy',
+        'Matplotlib / Seaborn',
+        'Scikit-learn',
+        'PyArrow / Parquet',
+        'LLMs & Prompt Engineering',
+      ],
+    },
     {
       title: 'Backend & DB',
       icon: <Cpu className="w-5 h-5 text-indigo-500" />,
-      skills: ['Java', 'Spring Boot', 'Python', 'Flask', 'MySQL', 'REST APIs', 'JWT', 'JUnit'],
+      skills: ['Java', 'Spring Boot', 'Python', 'FastAPI / Flask', 'MySQL', 'REST APIs', 'JWT', 'JUnit'],
     },
     {
       title: 'Frontend',
@@ -19,9 +35,15 @@ export default function About({ t }: AboutProps) {
       skills: ['React', 'HTML5/CSS3', 'TypeScript', 'Astro'],
     },
     {
-      title: 'Tools, DevOps & Soft Skills',
+      title: language === 'pt' ? 'Ferramentas & Soft Skills' : 'Tools & Soft Skills',
       icon: <Wrench className="w-5 h-5 text-emerald-500" />,
-      skills: ['Git & GitHub', 'IA aplicada (Antigravity)', 'Scrum', 'Liderança', 'Resolução de Problemas'],
+      skills: [
+        'Git & GitHub',
+        language === 'pt' ? 'IA aplicada' : 'Applied AI',
+        'Scrum',
+        language === 'pt' ? 'Liderança' : 'Leadership',
+        language === 'pt' ? 'Resolução de Problemas' : 'Problem Solving',
+      ],
     },
   ];
 
@@ -30,17 +52,17 @@ export default function About({ t }: AboutProps) {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
+        staggerChildren: 0.12,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { type: 'spring' as const, stiffness: 100, damping: 12 },
+      transition: { type: 'spring' as const, stiffness: 100, damping: 14 },
     },
   };
 
@@ -57,20 +79,50 @@ export default function About({ t }: AboutProps) {
 
         {/* Content Layout */}
         <div className="grid md:grid-cols-5 gap-12 items-start">
-          {/* Biography */}
+          {/* Biography + Visual Timeline */}
           <div className="md:col-span-3 flex flex-col gap-6 text-left">
-            <p className="text-base sm:text-lg leading-relaxed text-text-body">
+            <p className="text-base sm:text-lg leading-relaxed text-text-body m-0">
               {t.about.p1}
             </p>
-            <p className="text-base sm:text-lg leading-relaxed text-text-body">
+            <p className="text-base sm:text-lg leading-relaxed text-text-body m-0">
               {t.about.p2}
             </p>
-            <p className="text-base sm:text-lg leading-relaxed text-text-body">
-              {t.about.p3}
-            </p>
+
+            {/* Visual Timeline */}
+            <div className="pt-4">
+              <h3 className="text-xl font-bold tracking-tight font-heading m-0 mb-6 text-text-title">
+                {t.about.timelineTitle}
+              </h3>
+              <div className="relative pl-6 border-l-2 border-border-card flex flex-col gap-5">
+                {t.about.timeline.map((item, idx) => (
+                  <div key={idx} className="relative">
+                    <span
+                      className={`absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full border-2 ${
+                        item.highlight
+                          ? 'bg-primary border-primary shadow-[0_0_10px_rgba(249,115,22,0.6)]'
+                          : 'bg-bg-base border-primary/60'
+                      }`}
+                    />
+                    <span
+                      className={`inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md mb-1 ${
+                        item.highlight
+                          ? 'bg-primary/15 text-primary'
+                          : 'bg-bg-base text-text-body border border-border-card'
+                      }`}
+                    >
+                      {item.period}
+                    </span>
+                    <h4 className="text-base font-bold text-text-title font-heading m-0">
+                      {item.role}
+                    </h4>
+                    <p className="text-sm text-text-body m-0 mt-0.5">{item.org}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Skills Accordion/Cards */}
+          {/* Skills Cards */}
           <div className="md:col-span-2 flex flex-col gap-6 text-left">
             <h3 className="text-xl font-bold tracking-tight font-heading m-0 text-text-title">
               {t.about.skillsTitle}
@@ -80,7 +132,7 @@ export default function About({ t }: AboutProps) {
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: '-100px' }}
+              viewport={{ once: true, margin: '-80px' }}
               className="flex flex-col gap-4"
             >
               {skillCategories.map((category) => (
@@ -89,7 +141,7 @@ export default function About({ t }: AboutProps) {
                   variants={itemVariants}
                   className="p-5 rounded-2xl bg-bg-card border border-border-card shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="flex items-center gap-2 mb-4">
+                  <div className="flex items-center gap-2 mb-3.5">
                     {category.icon}
                     <h4 className="text-sm font-bold uppercase tracking-wider font-heading m-0 text-text-title">
                       {category.title}

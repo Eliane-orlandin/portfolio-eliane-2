@@ -1,3 +1,10 @@
+export interface TimelineItem {
+  period: string;
+  role: string;
+  org: string;
+  highlight?: boolean;
+}
+
 export interface TranslationType {
   nav: {
     home: string;
@@ -16,32 +23,35 @@ export interface TranslationType {
     title: string;
     p1: string;
     p2: string;
-    p3: string;
     skillsTitle: string;
+    timelineTitle: string;
+    timeline: TimelineItem[];
   };
   projects: {
     title: string;
     subtitle: string;
     all: string;
+    ai: string;
+    featuredBadge: string;
     viewCode: string;
     viewLive: string;
+    viewPost: string;
+    viewBot: string;
+    readMore: string;
+    closeModal: string;
     noProjects: string;
   };
   contact: {
     title: string;
     subtitle: string;
-    nameLabel: string;
-    namePlaceholder: string;
-    emailLabel: string;
-    emailPlaceholder: string;
-    messageLabel: string;
-    messagePlaceholder: string;
-    sendButton: string;
-    sending: string;
-    successMessage: string;
-    errorMessage: string;
     infoTitle: string;
     infoText: string;
+    emailLabel: string;
+    locationLabel: string;
+    locationValue: string;
+    copyEmail: string;
+    copiedEmail: string;
+    sendEmail: string;
   };
   footer: {
     text: string;
@@ -58,41 +68,71 @@ export const translations: Record<'pt' | 'en', TranslationType> = {
     },
     hero: {
       greeting: 'Olá, eu sou Eliane Orlandin',
-      role: 'Desenvolvedora Backend Júnior',
-      description: 'Desenvolvedora em transição de carreira, apaixonada por resolver problemas reais com lógica e código limpo. Focada no ecossistema Java e no uso estratégico de Inteligência Artificial para otimizar fluxos de trabalho e criar soluções escaláveis.',
+      role: 'Desenvolvedora de Software | Residente em Inteligência Artificial',
+      description: 'Desenvolvedora de software e Residente em IA no Instituto de Pesquisas Eldorado / UnB. Unindo a robustez do backend (Java/Spring Boot) à engenharia de dados e soluções de Inteligência Artificial (Python, NLP e Machine Learning) para resolver problemas complexos com código limpo e pensamento crítico.',
       ctaPrimary: 'Ver Projetos',
       ctaSecondary: 'Entre em contato',
     },
     about: {
       title: 'Sobre Mim',
-      p1: 'Desenvolvedora Backend Júnior em transição de carreira, graduada em Análise e Desenvolvimento de Sistemas (Estácio) e bolsista em um bootcamp intensivo na Generation Brasil, com foco no ecossistema Java e criação de APIs RESTful.',
-      p2: 'Possuo experiência prática em tecnologia adquirida como Estagiária na Advocacia-Geral da União (AGU), atuando com metodologias ágeis (Scrum) e suporte ao desenvolvimento. Integro o uso estratégico de Inteligência Artificial no meu dia a dia para otimizar processos, automatizar tarefas e elevar a produtividade.',
-      p3: 'Minha bagagem anterior inclui 15 anos no atendimento ao público e atuação como Chefe Confeiteira, experiências que moldaram minhas principais soft skills: comunicação interpessoal empática, liderança de equipes, resiliência sob pressão, gestão de processos e foco rigoroso em controle de qualidade — competências que hoje traduzo em lógica de programação e arquitetura de sistemas eficientes.',
+      p1: 'Desenvolvedora de software e Residente em Inteligência Artificial no Instituto de Pesquisas Eldorado / UnB (programa apoiado pelo PBIA/MCTI/Softex). Graduada em Análise e Desenvolvimento de Sistemas (Estácio) e com formação intensiva em backend Java pela Generation Brasil, unindo arquitetura de APIs RESTful a pipelines de dados, NLP e Machine Learning.',
+      p2: 'Possuo experiência prática em Análise Exploratória de Dados (EDA) em larga escala, auditoria de vieses para modelos de IA e vivência ágil (Scrum) na Advocacia-Geral da União (AGU). Minha bagagem anterior de 15 anos em liderança e gestão (como Chefe Confeiteira) fortaleceu soft skills essenciais que hoje aplico na engenharia de software: comunicação empática, resiliência sob pressão e rigor com qualidade.',
       skillsTitle: 'Minhas Habilidades',
+      timelineTitle: 'Minha Trajetória',
+      timeline: [
+        {
+          period: 'Atual',
+          role: 'Residente em Inteligência Artificial',
+          org: 'Instituto de Pesquisas Eldorado / UnB (PBIA / MCTI / Softex)',
+          highlight: true,
+        },
+        {
+          period: 'Formação',
+          role: 'Bootcamp Desenvolvedora Java Full Stack',
+          org: 'Generation Brasil',
+        },
+        {
+          period: 'Experiência',
+          role: 'Estagiária em Tecnologia (Scrum & Suporte Dev)',
+          org: 'Advocacia-Geral da União (AGU)',
+        },
+        {
+          period: 'Graduação',
+          role: 'Análise e Desenvolvimento de Sistemas',
+          org: 'Universidade Estácio',
+        },
+        {
+          period: '15 anos',
+          role: 'Liderança de Equipes & Chefe Confeiteira',
+          org: 'Gestão de Processos, Atendimento & Controle de Qualidade',
+        },
+      ],
     },
     projects: {
       title: 'Meus Projetos',
-      subtitle: 'Uma seleção de trabalhos desenvolvidos com foco em qualidade, POO e inteligência.',
+      subtitle: 'Uma seleção de trabalhos desenvolvidos com foco em qualidade, engenharia e inteligência artificial.',
       all: 'Todos',
-      viewCode: 'Repositório',
-      viewLive: 'Visualizar',
+      ai: 'IA & Dados',
+      featuredBadge: 'Projeto em Destaque • Residência em IA',
+      viewCode: 'Código',
+      viewLive: 'Projeto',
+      viewPost: 'Post',
+      viewBot: 'Bot Telegram',
+      readMore: 'Ver detalhes',
+      closeModal: 'Fechar',
       noProjects: 'Nenhum projeto encontrado para esta categoria.',
     },
     contact: {
       title: 'Vamos conversar?',
-      subtitle: 'Sinta-se à vontade para enviar uma mensagem. Responderei o mais rápido possível!',
-      nameLabel: 'Nome completo',
-      namePlaceholder: 'Como deseja ser chamado?',
+      subtitle: 'Estou aberta a novas oportunidades em Engenharia de Software, Backend e Inteligência Artificial.',
+      infoTitle: 'Canais de Contato',
+      infoText: 'Sinta-se à vontade para enviar um e-mail ou se conectar comigo no LinkedIn e GitHub. Responderei o mais rápido possível!',
       emailLabel: 'E-mail',
-      emailPlaceholder: 'seu.email@exemplo.com',
-      messageLabel: 'Sua mensagem',
-      messagePlaceholder: 'Escreva sobre seu projeto, vaga ou ideia...',
-      sendButton: 'Enviar Mensagem',
-      sending: 'Enviando...',
-      successMessage: 'Mensagem enviada com sucesso! Obrigado pelo contato.',
-      errorMessage: 'Ocorreu um erro ao enviar. Por favor, tente novamente.',
-      infoTitle: 'Informações de Contato',
-      infoText: 'Estou disponível para novos projetos, propostas de emprego e conexões na comunidade de tecnologia.',
+      locationLabel: 'Localização',
+      locationValue: 'Brasília e São Paulo, Brasil',
+      copyEmail: 'Copiar e-mail',
+      copiedEmail: 'E-mail copiado!',
+      sendEmail: 'Enviar e-mail',
     },
     footer: {
       text: 'Desenvolvido com ❤️ por Eliane Orlandin. Todos os direitos reservados.',
@@ -107,41 +147,71 @@ export const translations: Record<'pt' | 'en', TranslationType> = {
     },
     hero: {
       greeting: "Hi, I'm Eliane Orlandin",
-      role: 'Junior Backend Developer',
-      description: 'Developer in career transition, passionate about solving real-world problems with logic and clean code. Focused on the Java ecosystem and the strategic use of Artificial Intelligence to optimize workflows and create scalable solutions.',
+      role: 'Software Developer | AI Resident',
+      description: 'Software Developer and Artificial Intelligence Resident at Eldorado Research Institute / UnB. Combining backend robustness (Java/Spring Boot) with data engineering and AI solutions (Python, NLP, and Machine Learning) to solve complex problems with clean code and critical thinking.',
       ctaPrimary: 'View Projects',
       ctaSecondary: 'Get in touch',
     },
     about: {
       title: 'About Me',
-      p1: 'Junior Backend Developer in career transition, graduated in Systems Analysis and Development (Estácio) and bootcamper at Generation Brasil, with a focus on the Java ecosystem and RESTful API development.',
-      p2: 'I have practical experience in tech acquired as an Intern at the Attorney General\'s Office (AGU), working with agile methodologies (Scrum) and development support. I strategically integrate Artificial Intelligence into my daily routine to optimize processes, automate tasks, and increase productivity.',
-      p3: 'My previous background includes 15 years in customer service and experience as a Head Pastry Chef, roles that shaped my main soft skills: empathetic interpersonal communication, team leadership, resilience under pressure, process management, and a strict focus on quality control—competencies that I translate today into programming logic and efficient systems architecture.',
+      p1: 'Software Developer and Artificial Intelligence Resident at Eldorado Research Institute / UnB (supported by PBIA/MCTI/Softex). Graduated in Systems Analysis and Development (Estácio) with intensive Java backend training at Generation Brasil, bridging RESTful API architecture with data pipelines, NLP, and Machine Learning.',
+      p2: 'I have hands-on experience in large-scale Exploratory Data Analysis (EDA), bias auditing for AI models, and agile corporate workflows (Scrum) at the Attorney General\'s Office (AGU). My previous 15-year background in leadership and management (as Head Pastry Chef) forged core soft skills I bring to software engineering: empathetic communication, resilience under pressure, and strict quality control.',
       skillsTitle: 'My Skills',
+      timelineTitle: 'My Journey',
+      timeline: [
+        {
+          period: 'Present',
+          role: 'Artificial Intelligence Resident',
+          org: 'Eldorado Research Institute / UnB (PBIA / MCTI / Softex)',
+          highlight: true,
+        },
+        {
+          period: 'Bootcamp',
+          role: 'Full Stack Java Developer Bootcamp',
+          org: 'Generation Brasil',
+        },
+        {
+          period: 'Experience',
+          role: 'Tech Intern (Scrum & Dev Support)',
+          org: "Attorney General's Office (AGU)",
+        },
+        {
+          period: 'Degree',
+          role: 'Systems Analysis and Development',
+          org: 'Estácio University',
+        },
+        {
+          period: '15 years',
+          role: 'Team Leadership & Head Pastry Chef',
+          org: 'Process Management, Customer Service & Quality Control',
+        },
+      ],
     },
     projects: {
       title: 'My Projects',
-      subtitle: 'A selection of works developed with focus on quality, OOP, and intelligence.',
+      subtitle: 'A selection of works developed with focus on quality, engineering, and artificial intelligence.',
       all: 'All',
-      viewCode: 'Repository',
-      viewLive: 'View Live',
+      ai: 'AI & Data',
+      featuredBadge: 'Featured Project • AI Residency',
+      viewCode: 'Code',
+      viewLive: 'Live Site',
+      viewPost: 'Post',
+      viewBot: 'Telegram Bot',
+      readMore: 'View details',
+      closeModal: 'Close',
       noProjects: 'No projects found for this category.',
     },
     contact: {
-      title: 'Let\'s Connect',
-      subtitle: 'Feel free to send me a message. I\'ll get back to you as soon as possible!',
-      nameLabel: 'Full Name',
-      namePlaceholder: 'What should I call you?',
-      emailLabel: 'E-mail Address',
-      emailPlaceholder: 'your.email@example.com',
-      messageLabel: 'Your Message',
-      messagePlaceholder: 'Write about your project, job opportunity, or ideas...',
-      sendButton: 'Send Message',
-      sending: 'Sending...',
-      successMessage: 'Message sent successfully! Thanks for reaching out.',
-      errorMessage: 'Something went wrong. Please try again.',
-      infoTitle: 'Contact Information',
-      infoText: 'I am available for new projects, job opportunities, and networking in the tech community.',
+      title: "Let's Connect",
+      subtitle: 'Open to new opportunities in Software Engineering, Backend, and Artificial Intelligence.',
+      infoTitle: 'Contact Channels',
+      infoText: 'Feel free to send me an email or connect on LinkedIn and GitHub. I will get back to you as soon as possible!',
+      emailLabel: 'E-mail',
+      locationLabel: 'Location',
+      locationValue: 'Brasília & São Paulo, Brazil',
+      copyEmail: 'Copy email',
+      copiedEmail: 'Email copied!',
+      sendEmail: 'Send email',
     },
     footer: {
       text: 'Designed & Built with ❤️ by Eliane Orlandin. All rights reserved.',

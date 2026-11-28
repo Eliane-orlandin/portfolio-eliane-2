@@ -1,5 +1,5 @@
-import React from 'react';
-import { Mail, MapPin } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, MapPin, Copy, Check, Send } from 'lucide-react';
 import type { TranslationType } from '../data/translations';
 
 const Github = (props: React.SVGProps<SVGSVGElement>) => (
@@ -37,81 +37,124 @@ interface ContactProps {
   t: TranslationType;
 }
 
+const EMAIL = 'liorlandin33@gmail.com';
+
 export default function Contact({ t }: ContactProps) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
     <section id="contact" className="py-24 bg-bg-card/50 border-t border-border-card">
-      <div className="max-w-5xl mx-auto px-6">
+      <div className="max-w-3xl mx-auto px-6">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-heading m-0 mb-4 text-text-title">
             {t.contact.title}
           </h2>
-          <p className="text-base sm:text-lg text-text-body max-w-xl mx-auto">
+          <p className="text-base sm:text-lg text-text-body max-w-xl mx-auto m-0">
             {t.contact.subtitle}
           </p>
-          <div className="w-12 h-1 bg-primary rounded-full mx-auto mt-4" />
+          <div className="w-12 h-1 bg-primary rounded-full mx-auto mt-5" />
         </div>
 
-        {/* Content Layout */}
-        <div className="grid md:grid-cols-1 gap-12 items-start">
-          {/* Info Card Column */}
-          <div className="md:col-span-1 text-left flex flex-col gap-8">
-            <div>
-              <h3 className="text-xl font-bold tracking-tight font-heading m-0 mb-3 text-text-title">
-                {t.contact.infoTitle}
-              </h3>
-              <p className="text-sm leading-relaxed text-text-body">
-                {t.contact.infoText}
-              </p>
-            </div>
+        {/* Centered Contact Card */}
+        <div className="p-6 sm:p-10 rounded-3xl bg-bg-card border border-border-card shadow-sm flex flex-col gap-8">
+          <div className="text-center sm:text-left">
+            <h3 className="text-xl font-bold tracking-tight font-heading m-0 mb-2 text-text-title">
+              {t.contact.infoTitle}
+            </h3>
+            <p className="text-sm sm:text-base leading-relaxed text-text-body m-0">
+              {t.contact.infoText}
+            </p>
+          </div>
 
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-3">
+          <div className="grid sm:grid-cols-2 gap-4">
+            {/* Email box with Copy action */}
+            <div className="p-4 rounded-2xl bg-bg-base border border-border-card flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
-                  <p className="text-xs font-bold text-text-body uppercase tracking-wider m-0">E-mail</p>
-                  <a href="mailto:liorlandin33@gmail.com" className="text-sm font-semibold text-text-title hover:text-primary transition-colors">
-                    liorlandin33@gmail.com
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold text-text-body uppercase tracking-wider m-0">
+                    {t.contact.emailLabel}
+                  </p>
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    className="text-sm font-semibold text-text-title hover:text-primary transition-colors block truncate"
+                  >
+                    {EMAIL}
                   </a>
                 </div>
               </div>
+              <button
+                onClick={handleCopyEmail}
+                className={`p-2 rounded-lg border transition-all cursor-pointer flex-shrink-0 ${
+                  copied
+                    ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500'
+                    : 'bg-bg-card border-border-card text-text-body hover:text-primary hover:border-primary/40'
+                }`}
+                title={copied ? t.contact.copiedEmail : t.contact.copyEmail}
+                aria-label={copied ? t.contact.copiedEmail : t.contact.copyEmail}
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              </button>
+            </div>
 
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-text-body uppercase tracking-wider m-0">Localização</p>
-                  <p className="text-sm font-semibold text-text-title m-0">Brasília e São Paulo, Brasil</p>
-                </div>
+            {/* Location box */}
+            <div className="p-4 rounded-2xl bg-bg-base border border-border-card flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-[11px] font-bold text-text-body uppercase tracking-wider m-0">
+                  {t.contact.locationLabel}
+                </p>
+                <p className="text-sm font-semibold text-text-title m-0">
+                  {t.contact.locationValue}
+                </p>
               </div>
             </div>
+          </div>
 
-            {/* Social Connect */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full">
-              <a
-                href="https://github.com/Eliane-orlandin"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-bg-card border border-border-card text-sm font-bold text-text-body hover:text-primary hover:border-primary/50 hover:shadow-md transition-all cursor-pointer flex-1"
-                aria-label="GitHub"
-              >
-                <Github className="w-5 h-5" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/elianeorlandindocarmo/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-bg-card border border-border-card text-sm font-bold text-text-body hover:text-primary hover:border-primary/50 hover:shadow-md transition-all cursor-pointer flex-1"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
+          {/* Primary & Social Actions */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-primary text-white text-sm font-bold hover:bg-primary-hover shadow-md shadow-primary/20 transition-all cursor-pointer flex-1"
+            >
+              <Send className="w-4 h-4" />
+              <span>{t.contact.sendEmail}</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/elianeorlandindocarmo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-bg-base border border-border-card text-sm font-bold text-text-title hover:text-primary hover:border-primary/50 hover:shadow-sm transition-all cursor-pointer flex-1"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="w-4 h-4" />
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/Eliane-orlandin"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-bg-base border border-border-card text-sm font-bold text-text-title hover:text-primary hover:border-primary/50 hover:shadow-sm transition-all cursor-pointer flex-1"
+              aria-label="GitHub"
+            >
+              <Github className="w-4 h-4" />
+              <span>GitHub</span>
+            </a>
           </div>
         </div>
       </div>
